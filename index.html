@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自己.exe — 一个沙雕系统</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== 开机画面 ===== -->
+<div id="boot" class="boot" aria-hidden="true">
+  <div class="boot-grid">
+    <span>沙雕系统 v1.0.0</span>
+    <span>正在加载沙雕素材……</span>
+    <span>加载完成。本系统不保证任何实用价值。</span>
+    <span class="boot-dots"><b>■</b><b>■</b><b>■</b><b>■</b><b>■</b></span>
+  </div>
+</div>
+
+<!-- ===== 桌面 ===== -->
+<div class="desktop" id="desktop">
+  <div class="icons">
+    <button class="icon" data-open="about">
+      <span class="icon-ico" aria-hidden="true">📄</span>
+      <span class="icon-name">关于我.txt</span>
+    </button>
+    <button class="icon" data-open="pillars">
+      <span class="icon-ico" aria-hidden="true">🕸️</span>
+      <span class="icon-name">人生支点.exe</span>
+    </button>
+    <button class="icon" data-open="projects">
+      <span class="icon-ico" aria-hidden="true">🗂️</span>
+      <span class="icon-name">我的项目.exe</span>
+    </button>
+    <button class="icon" data-open="skills">
+      <span class="icon-ico" aria-hidden="true">⚙️</span>
+      <span class="icon-name">技能属性.exe</span>
+    </button>
+    <button class="icon" data-open="contact">
+      <span class="icon-ico" aria-hidden="true">📞</span>
+      <span class="icon-name">联系方式.exe</span>
+    </button>
+    <button class="icon" data-open="recycle">
+      <span class="icon-ico" aria-hidden="true">🗑️</span>
+      <span class="icon-name">回收站.exe</span>
+    </button>
+    <button class="icon icon-danger" data-open="bsod">
+      <span class="icon-ico" aria-hidden="true">💀</span>
+      <span class="icon-name">删除system32.exe</span>
+    </button>
+    <button class="icon icon-fake" data-myc="电脑">
+      <span class="icon-ico" aria-hidden="true">🖥️</span>
+      <span class="icon-name">我的电脑</span>
+    </button>
+  </div>
+
+  <!-- ===== 窗口 ===== -->
+  <div class="win-area" id="winArea">
+
+    <section class="window" data-win="about" aria-label="关于我.txt">
+      <header class="titlebar" draggable="true">
+        <span class="titlebar-ico">📄</span>
+        <span class="titlebar-text">关于我.txt — 记事本</span>
+        <span class="titlebar-btns">
+          <button class="tb-btn tb-min" data-act="min" aria-label="最小化">_</button>
+          <button class="tb-btn tb-max" data-act="max" aria-label="最大化">□</button>
+          <button class="tb-btn tb-close" data-act="close" aria-label="关闭">✕</button>
+        </span>
+      </header>
+      <div class="win-body center-note">
+        <p class="memo-author">【你的名字】</p>
+        <p>一位立志把日子过成段子的人。</p>
+        <p>主业：摸鱼。<br>副业：假装在搞正经事。</p>
+        <p class="memo-line">人生格言：认真你就输了——<br>但输了我也很开心。</p>
+        <p class="memo-hint">（把这几个【】里的内容换成你的，就完成了 80%）</p>
+      </div>
+    </section>
+
+    <section class="window" data-win="pillars" aria-label="人生支点.exe">
+      <header class="titlebar" draggable="true">
+        <span class="titlebar-ico">🕸️</span>
+        <span class="titlebar-text">人生支点.exe</span>
+        <span class="titlebar-btns">
+          <button class="tb-btn tb-min" data-act="min" aria-label="最小化">_</button>
+          <button class="tb-btn tb-max" data-act="max" aria-label="最大化">□</button>
+          <button class="tb-btn tb-close" data-act="close" aria-label="关闭">✕</button>
+        </span>
+      </header>
+      <div class="win-body">
+        <p class="eyebrow">这些支点撑起了「我」这个人</p>
+        <ul class="pillars">
+          <li><b>AI</b> —— 我坚信 AI 会取代我一半的工作，所以我先下手为强。</li>
+          <li><b>产品</b> —— 我擅长把混乱的需求，理成更混乱的解决方案。</li>
+          <li><b>黑客松</b> —— 我享受在高压下 24 小时做出一个 Demo，然后打 3 天游戏。</li>
+          <li><b>写作</b> —— 我用写作整理自己，也顺便假装很忙。</li>
+          <li><b>音乐</b> —— 它让我保留最后的感性，和一点没用的表达欲。</li>
+          <li><b>壁球</b> —— 它让我保持冲劲，主要以摔自己为主。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="window" data-win="projects" aria-label="我的项目.exe">
+      <header class="titlebar" draggable="true">
+        <span class="titlebar-ico">🗂️</span>
+        <span class="titlebar-text">我的项目.exe</span>
+        <span class="titlebar-btns">
+          <button class="tb-btn tb-min" data-act="min" aria-label="最小化">_</button>
+          <button class="tb-btn tb-max" data-act="max" aria-label="最大化">□</button>
+          <button class="tb-btn tb-close" data-act="close" aria-label="关闭">✕</button>
+        </span>
+      </header>
+      <div class="win-body">
+        <ul class="proj">
+          <li><b>《戒糖 100 天》</b><span class="proj-stat">已坚持 3 天，成就感拉满</span></li>
+          <li><b>《个人网站》</b><span class="proj-stat">就是你正在看的这个，沙雕程度本人很满意</span></li>
+          <li><b>《改变世界计划》</b><span class="proj-stat">文档建好了，就等一个奇迹</span></li>
+          <li><b>《早睡早起》</b><span class="proj-stat">立项王，搁浅侠</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="window" data-win="skills" aria-label="技能属性.exe">
+      <header class="titlebar" draggable="true">
+        <span class="titlebar-ico">⚙️</span>
+        <span class="titlebar-text">技能属性.exe — 系统属性</span>
+        <span class="titlebar-btns">
+          <button class="tb-btn tb-min" data-act="min" aria-label="最小化">_</button>
+          <button class="tb-btn tb-max" data-act="max" aria-label="最大化">□</button>
+          <button class="tb-btn tb-close" data-act="close" aria-label="关闭">✕</button>
+        </span>
+      </header>
+      <div class="win-body">
+        <div class="sys-tabs"><span class="sys-tab active">常规</span><span class="sys-tab">设备</span><span class="sys-tab">高级</span></div>
+        <table class="sys">
+          <tr><th>处理器</th><td>摸鱼核 CPU @ 1.0GHz</td></tr>
+          <tr><th>内存</th><td>灵感（经常性掉电）</td></tr>
+          <tr><th>显卡</th><td>脑补牌显卡 8GB</td></tr>
+          <tr><th>系统</th><td>Me 1.0 换皮版</td></tr>
+          <tr><th>主要用途</th><td>上班摸鱼 / 深夜 emo / 突发奇想</td></tr>
+          <tr><th>剩余电量</th><td>看心情</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="window" data-win="contact" aria-label="联系方式.exe">
+      <header class="titlebar" draggable="true">
+        <span class="titlebar-ico">📞</span>
+        <span class="titlebar-text">联系方式.exe — 拨号网络</span>
+        <span class="titlebar-btns">
+          <button class="tb-btn tb-min" data-act="min" aria-label="最小化">_</button>
+          <button class="tb-btn tb-max" data-act="max" aria-label="最大化">□</button>
+          <button class="tb-btn tb-close" data-act="close" aria-label="关闭">✕</button>
+        </span>
+      </header>
+      <div class="win-body">
+        <div class="dial">正在拨号 233-3333 ……</div>
+        <ul class="contact">
+          <li><b>邮箱</b><span>【you@example.com】</span></li>
+          <li><b>微信</b><span>【你的微信号】</span></li>
+          <li><b>GitHub</b><span><a href="https://github.com/" target="_blank" rel="noopener">github.com/【你的ID】</a></span></li>
+          <li><b>X</b><span><a href="https://x.com/" target="_blank" rel="noopener">@【你的ID】</a></span></li>
+        </ul>
+        <p class="memo-hint">连接失败：生活没有给你发数据包。</p>
+      </div>
+    </section>
+
+    <section class="window" data-win="recycle" aria-label="回收站.exe">
+      <header class="titlebar" draggable="true">
+        <span class="titlebar-ico">🗑️</span>
+        <span class="titlebar-text">回收站.exe</span>
+        <span class="titlebar-btns">
+          <button class="tb-btn tb-min" data-act="min" aria-label="最小化">_</button>
+          <button class="tb-btn tb-max" data-act="max" aria-label="最大化">□</button>
+          <button class="tb-btn tb-close" data-act="close" aria-label="关闭">✕</button>
+        </span>
+      </header>
+      <div class="win-body center-note">
+        <p>这里放着我说过「我要学」但其实没学的东西。</p>
+        <p class="memo-hint">已清空。但心还在。</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== 任务栏 ===== -->
+  <div class="taskbar">
+    <button class="start" id="startBtn" aria-expanded="false"><b>🪟</b> 开始</button>
+    <div class="tb-windows" id="tbWindows"></div>
+    <div class="tb-tray">
+      <span class="tray-hit">👤 你是第 <b id="hit">?</b> 位访客</span>
+      <span class="tray-clock" id="clock">00:00</span>
+    </div>
+  </div>
+
+  <!-- ===== 开始菜单 ===== -->
+  <div class="startmenu" id="startMenu" hidden>
+    <div class="sm-side">沙雕系统<br><small>30% 就好</small></div>
+    <ul class="sm-list">
+      <li data-open="about">📄 关于我.txt</li>
+      <li data-open="pillars">🕸️ 人生支点.exe</li>
+      <li data-open="projects">🗂️ 我的项目.exe</li>
+      <li data-open="skills">⚙️ 技能属性.exe</li>
+      <li data-open="contact">📞 联系方式.exe</li>
+      <li data-open="recycle">🗑️ 回收站.exe</li>
+      <li class="sm-sep" role="separator"></li>
+      <li data-open="bsod">💀 关机（别点，真会蓝屏）</li>
+    </ul>
+  </div>
+
+  <!-- ===== 蓝屏 ===== -->
+  <div class="bsod" id="bsod" hidden>
+    <div class="bsod-inner">
+      <p class="bsod-face">:(</p>
+      <p>你刚才点了「删除 system32」。</p>
+      <p>好消息：这是一个沙雕系统，<br>根本不存在 system32，<br>没有任何文件受到伤害。</p>
+      <p class="bsod-hint">按 <kbd>Esc</kbd> 或随便点一下，继续笑。</p>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

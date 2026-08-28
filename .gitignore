@@ -1,0 +1,15 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+
+# Claude Code 本地配置
+.claude/
+
+# 个人文章/临时文件
+x_article_full.txt
+shot*.png
+*.tmp
+
+# Node（本项目不需要，但防手滑）
+node_modules/

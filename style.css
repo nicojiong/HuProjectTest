@@ -1,0 +1,222 @@
+/* ============================================================
+   自己.exe — 沙雕系统
+   风格：经典 Windows 95 / 98 桌面 + 一点点像素味
+   板式：桌面 + 可拖拽窗口 + 任务栏
+   ============================================================ */
+
+:root{
+  --desktop:#008080;         /* 经典青绿桌面 */
+  --win-face:#c0c0c0;        /* 窗口灰 */
+  --win-hi:#ffffff;
+  --win-sh:#808080;
+  --win-dk:#404040;
+  --title-a:#000080;
+  --title-b:#1084d0;
+  --sand:#f2c94c;            /* 沙——雕的点睛色，小用 */
+  --pixel:"Press Start 2P",monospace;
+  --dos:"VT323",monospace;
+  --body:Tahoma,"MS Sans Serif","Microsoft YaHei",sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--body);
+  background:var(--desktop);
+  color:#111;
+  overflow:hidden;
+}
+
+/* ---------- 开机画面 ---------- */
+.boot{
+  position:fixed;inset:0;z-index:9999;
+  background:#000;
+  color:#0f0;
+  font-family:var(--dos);
+  font-size:26px;
+  display:flex;align-items:center;
+  padding:6vh 6vw;
+  animation:bootOff .4s ease .6s forwards;
+}
+.boot-grid span{display:block;line-height:1.6}
+.boot-grid .boot-dots b{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes bootOff{to{opacity:0;visibility:hidden}}
+
+/* ---------- 桌面 ---------- */
+.desktop{
+  position:relative;width:100%;height:100%;
+  background:
+    radial-gradient(1200px 600px at 30% 20%, rgba(255,255,255,.10), transparent 60%),
+    var(--desktop);
+  overflow:hidden;
+  user-select:none;
+}
+
+/* ---------- 桌面图标 ---------- */
+.icons{
+  position:absolute;top:12px;left:12px;
+  display:flex;flex-wrap:wrap;gap:10px;max-width:150px;
+}
+.icon{
+  width:76px;padding:6px 4px;
+  background:none;border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-family:var(--body);color:#fff;font-size:12px;text-align:center;
+}
+.icon .icon-ico{font-size:30px;line-height:1;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.5))}
+.icon .icon-name{word-break:break-all;text-shadow:1px 1px 0 #000}
+.icon:focus-visible{outline:2px dashed #fff;outline-offset:2px}
+.icon:hover .icon-ico{transform:translateY(-2px);filter:drop-shadow(1px 1px 0 rgba(0,0,0,.5)) brightness(1.1)}
+.icon-danger .icon-ico{animation:wiggle 1.4s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.icon-fake .icon-ico{filter:grayscale(.3)}
+
+/* ---------- 窗口 ---------- */
+.win-area{position:absolute;inset:0;pointer-events:none}
+.window{
+  position:absolute;min-width:300px;max-width:520px;
+  background:var(--win-face);
+  border:2px solid;border-color:var(--win-hi) var(--win-dk) var(--win-dk) var(--win-hi);
+  box-shadow:2px 2px 0 rgba(0,0,0,.3);
+  pointer-events:auto;
+  display:none;
+}
+.window.open{display:block;animation:winIn .12s ease-out}
+@keyframes winIn{from{transform:scale(.95);opacity:.4}to{transform:scale(1);opacity:1}}
+
+.titlebar{
+  display:flex;align-items:center;gap:6px;
+  height:26px;padding:0 4px 0 6px;
+  background:linear-gradient(90deg,var(--title-a),var(--title-b));
+  color:#fff;font-weight:bold;font-size:13px;
+  cursor:default;
+}
+.titlebar[draggable="true"]{cursor:move}
+.titlebar-ico{font-size:14px}
+.titlebar-text{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titlebar-btns{display:flex;gap:2px}
+.tb-btn{
+  width:20px;height:18px;padding:0;line-height:1;
+  font-size:11px;font-family:var(--body);
+  color:#000;background:var(--win-face);
+  border:2px solid;border-color:var(--win-hi) var(--win-dk) var(--win-dk) var(--win-hi);
+  cursor:pointer;
+}
+.tb-btn:active{border-color:var(--win-dk) var(--win-hi) var(--win-hi) var(--win-dk)}
+.tb-close{margin-left:2px}
+.tb-btn:focus-visible{outline:1px dotted #000;outline-offset:1px}
+
+.win-body{
+  padding:14px 16px;font-size:14px;line-height:1.7;color:#222;
+  max-height:46vh;overflow:auto;
+}
+.center-note{text-align:center}
+
+/* 记事本窗口 */
+.memo-author{font-size:20px;font-weight:bold;margin:0 0 6px;color:#000080}
+.memo-line{margin-top:14px;border-top:1px dashed #999;padding-top:10px}
+.eyebrow{font-size:12px;color:#555;letter-spacing:1px;text-transform:uppercase;margin:0 0 10px}
+
+/* 人生支点 / 项目 */
+.pillars,.proj{padding-left:18px;margin:0}
+.pillars li,.proj li{margin:10px 0}
+.pillars b,.proj b{color:#000080}
+.proj-stat{display:block;font-size:12px;color:#555}
+
+/* 系统属性 */
+.sys-tabs{display:flex;gap:2px;border-bottom:2px solid var(--win-sh);margin-bottom:12px}
+.sys-tab{padding:4px 12px;background:var(--win-face);font-size:13px;
+  border:2px solid;border-color:var(--win-hi) var(--win-dk) var(--win-dk) var(--win-hi);
+  border-bottom:none}
+.sys-tab.active{background:#fff;position:relative;top:1px}
+.sys{width:100%;border-collapse:collapse;font-size:14px}
+.sys th{text-align:left;width:90px;color:#000080;font-weight:bold;padding:6px 8px 6px 0;vertical-align:top}
+.sys td{word-break:break-word}
+
+/* 拨号 */
+.dial{
+  font-family:var(--dos);font-size:20px;color:#0a0;
+  background:#000;padding:8px 12px;margin-bottom:12px;letter-spacing:1px;
+}
+.contact{padding-left:16px;margin:0}
+.contact li{display:flex;gap:10px;margin:8px 0;align-items:baseline}
+.contact b{color:#000080;min-width:52px}
+.contact a{color:#0000ee}
+
+.memo-hint{font-family:var(--dos);font-size:16px;color:#666;margin-top:12px}
+
+/* ---------- 任务栏 ---------- */
+.taskbar{
+  position:absolute;left:0;right:0;bottom:0;height:36px;
+  display:flex;align-items:center;gap:4px;padding:2px 4px;
+  background:var(--win-face);
+  border:2px solid;border-color:var(--win-hi) var(--win-dk) var(--win-dk) var(--win-hi);
+}
+.start{
+  height:26px;padding:0 10px;display:flex;align-items:center;gap:6px;
+  font-family:var(--body);font-weight:bold;font-size:13px;color:#000;
+  background:var(--win-face);cursor:pointer;
+  border:2px solid;border-color:var(--win-hi) var(--win-dk) var(--win-dk) var(--win-hi);
+}
+.start:active,.start[aria-expanded="true"]{border-color:var(--win-dk) var(--win-hi) var(--win-hi) var(--win-dk)}
+.start b{font-size:15px}
+.tb-windows{display:flex;flex:1;gap:4px;align-items:center;overflow:hidden}
+.tb-win{
+  height:26px;padding:0 10px;max-width:160px;overflow:hidden;white-space:nowrap;
+  text-overflow:ellipsis;font-size:12px;color:#000;background:var(--win-face);
+  border:2px solid;border-color:var(--win-hi) var(--win-dk) var(--win-dk) var(--win-hi);
+  cursor:pointer;
+}
+.tb-win.on{font-weight:bold;border-color:var(--win-dk) var(--win-hi) var(--win-hi) var(--win-dk)}
+.tb-tray{display:flex;align-items:center;gap:10px;font-size:12px;color:#000}
+.tray-hit{background:var(--win-face);border:2px solid;border-color:var(--win-dk) var(--win-hi) var(--win-hi) var(--win-dk);padding:2px 6px}
+.tray-hit b{color:#c00}
+.tray-clock{background:var(--win-face);border:2px solid;border-color:var(--win-dk) var(--win-hi) var(--win-hi) var(--win-dk);padding:2px 8px;font-family:var(--dos);font-size:18px}
+
+/* ---------- 开始菜单 ---------- */
+.startmenu{
+  position:absolute;left:4px;bottom:40px;width:220px;
+  display:flex;background:var(--win-face);
+  border:2px solid;border-color:var(--win-hi) var(--win-dk) var(--win-dk) var(--win-hi);
+  box-shadow:2px 2px 0 rgba(0,0,0,.3);z-index:9000;
+}
+.startmenu[hidden]{display:none}
+.sm-side{
+  width:26px;background:#000080;color:#fff;font-size:12px;font-weight:bold;
+  writing-mode:vertical-rl;text-align:center;padding:8px 4px;
+}
+.sm-side small{color:#9cf;font-size:10px;writing-mode:horizontal-tb}
+.sm-list{list-style:none;margin:0;padding:4px;flex:1}
+.sm-list li{padding:8px 10px;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.sm-list li:hover{background:var(--title-a);color:#fff}
+.sm-list li:focus-visible{outline:2px dotted #000;outline-offset:-2px}
+.sm-sep{height:1px;background:var(--win-sh);margin:4px 0;padding:0 !important;cursor:default}
+
+/* ---------- 蓝屏 ---------- */
+.bsod{
+  position:absolute;inset:0;z-index:10000;background:#0000aa;color:#fff;
+  font-family:var(--body);display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:6vh 6vw;font-size:18px;line-height:1.6;
+}
+.bsod[hidden]{display:none}
+.bsod-face,.bsod-hint{font-family:var(--dos)}
+.bsod-face{font-size:60px;margin:0 0 18px}
+.bsod-hint{color:#cfe;font-size:20px}
+kbd{font-family:var(--dos);background:#000;color:var(--sand);padding:1px 6px;font-size:18px}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:620px){
+  .icons{flex-direction:row;max-width:none;width:100%;justify-content:flex-start;gap:6px}
+  .icon{width:70px}
+  .window{position:static;max-width:100%;width:100%;margin:10px 6px}
+  .win-area{overflow:auto;padding-bottom:40px}
+  .win-body{max-height:none}
+  .tray-hit{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .boot{animation:none;display:none}
+  .window.open{animation:none}
+  .icon-danger .icon-ico{animation:none}
+  .boot-dots b{animation:none}
+}
